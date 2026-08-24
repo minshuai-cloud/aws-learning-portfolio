@@ -25,3 +25,7 @@ AWS学習の第一歩として、Amazon EC2上に簡単な静的Webサイトを�
 ## 学んだこと
 
 このプロジェクトを通じて、クラウド上のサーバーへ接続し、Webサイトを公開する基本的な流れを理解しました。
+
+## Screenshot
+
+![EC2 Website](ec2-website.png)
