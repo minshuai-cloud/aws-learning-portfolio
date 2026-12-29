@@ -1,4 +1,19 @@
-# AWS EC2 静态网页部署练习
+# Project 1: EC2 Static Website
+
+## 概要（最初の練習）
+
+AWS学習の第一歩として、Amazon EC2を利用して簡単な静的Webサイトを作成しました。
+
+- 使用サービス: Amazon EC2
+- 使用技術: Linux / SSH / HTML / CSS
+- 実施内容: EC2インスタンスを作成し、SSHでLinuxサーバーへ接続、HTMLファイルを編集してWebページを公開
+- 学んだこと: クラウド上のサーバーへ接続し、Webサイトを公開する基本的な流れ
+
+![EC2 Website](../ec2-website.png)
+
+---
+
+## 再実施記録（2026-12-29）
 
 在 AWS 东京区域（`ap-northeast-1`）启动一台 Amazon Linux 2023 EC2 实例，配置安全组，安装 Nginx，发布一个静态网页，并完成验证与资源清理。
 
