@@ -131,3 +131,25 @@ EC2インスタンスを作成し、セキュリティグループでSSH（22番
 - [ ] 第二次合上清单独立复现，30–45 分钟内完成
 - [ ] 跑通本地 `.pem` SSH 登录并记录排查结论
 - [ ] 能口头讲清公有 IP、安全组、SSH 密钥、Nginx、HTTP 80 的作用
+
+---
+
+## 独立复现记录（2026-12-30）
+
+合上清单第二次独立复现：自建安全组，启动 Amazon Linux 2023 `t3.micro`，手动安装 Nginx 1.30.8 并设开机自启，用 `sudo nginx -T | grep root` 确认网站根目录后写入页面，本机 `curl` 与浏览器公网 HTTP 均验证成功。实例运行约半小时，费用估算约 0.01 美元；实例已终止、根卷已删、安全组已删、弹性 IP 为 0。
+
+### 本次卡点与排查
+
+| 现象 | 原因与处理 |
+|---|---|
+| EC2 Instance Connect 首次连接失败 | 安全组里选的前缀列表不对。补加东京区域 Instance Connect 地址段 `3.112.23.0/29` 的 SSH 规则后连入。 |
+| 写入页面命令报 `command not found` | 漏写了 `tee` 和 `/index.html`，`sudo` 把路径当成命令。完整形式：`echo '...' \| sudo tee /usr/share/nginx/html/index.html`。 |
+| 本地 `.pem` SSH 仍超时 | 对比发现浏览器与 PowerShell 出口 IP 不同：控制台“我的 IP”放行的是浏览器/VPN 出口，SSH 走宽带直连，来源不一致。手动放行 PowerShell 出口 IP `/32` 后直连仍超时，但 Instance Connect 可进入，证明实例 SSH 服务正常；切 VPN 全局 + 虚拟网卡（TUN）后 TCP 已建立，却未收到服务器 SSH 标识，判断为代理节点不转发 22 端口。结论：问题在本地网络路径，不在 AWS 配置；日常练习用 Instance Connect，本地 SSH 以后再处理。 |
+
+### 状态更新
+
+- [x] 第二次合上清单独立复现完成并清理
+- [ ] 本地 `.pem` SSH 登录（已定位为本地网络/代理节点限制，暂缓）
+- [x] 能讲清公有 IP、安全组、SSH 密钥、Nginx、HTTP 80 的作用
+
+下一步：Linux 系统巡检脚本（在 EC2 上练习），随后 S3、IAM、VPC。
