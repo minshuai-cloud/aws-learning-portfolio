@@ -1,4 +1,4 @@
-# Linux System Check（システム巡検スクリプト）
+# Linux System Check（システム点検スクリプト）
 
 AWS 東京リージョンの一時的な EC2 インスタンス（Amazon Linux 2023、t3.micro）で、Linux のシステム点検スクリプトを作成・実行した記録です。2026-12-31 実施。
 
